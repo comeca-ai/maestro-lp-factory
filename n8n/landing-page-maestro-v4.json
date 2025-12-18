@@ -1,0 +1,335 @@
+{
+  "name": "Landing Page Maestro v4 (Skeleton)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "chat_trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -1200,
+        300
+      ],
+      "webhookId": "Replace123",
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "jsCode": "// Expect the chat message to be a JSON intake following schemas/intake.schema.json\n// Paste the intake JSON as the message when triggering the workflow.\n\nlet intake;\ntry {\n  intake = JSON.parse($json.chatInput);\n} catch (e) {\n  throw new Error('Invalid JSON. Paste a valid intake JSON.');\n}\n\nreturn [{ intake }];"
+      },
+      "id": "parse_intake",
+      "name": "Parse Intake JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1000,
+        300
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/01-Orchestrator.md\n\n(Keep Global Rules from agents/00-GLOBAL-RULES.md.)"
+        }
+      },
+      "id": "orchestrator_agent",
+      "name": "Orchestrator Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -760,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/02-Persona-Synthesizer.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "persona_agent",
+      "name": "Persona Synthesizer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -520,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/03-Benchmark-Researcher.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "benchmark_agent",
+      "name": "Benchmark Researcher Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -280,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/04-Offer-Architect.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "offer_agent",
+      "name": "Offer Architect Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -40,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/05-Landing-Page-Writer.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "lp_writer_agent",
+      "name": "Landing Page Writer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        200,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/06-Landing-Page-QA.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "qa_agent",
+      "name": "Landing Page QA Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        440,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/07-Tracking-Planner.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "tracking_agent",
+      "name": "Tracking Planner Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        680,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/08-Experiment-Designer.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "experiment_agent",
+      "name": "Experiment Designer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        920,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json, null, 2) }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=PASTE PROMPT HERE → agents/09-Publisher.md\n\n(Keep Global Rules.)"
+        }
+      },
+      "id": "publisher_agent",
+      "name": "Publisher Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1160,
+        300
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "🧩 **Landing Page Maestro v4 (Skeleton)**\\n\\nEste fluxo é um esqueleto: você deve colar os prompts dos agentes (pasta /agents) nos nós.\\n\\nDica: para múltiplas personas, insira um Split In Batches após o Persona Synthesizer e rode Offer/LP/QA por persona.",
+        "height": 240,
+        "width": 520,
+        "color": 5
+      },
+      "id": "sticky_note",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1200,
+        40
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Parse Intake JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Intake JSON": {
+      "main": [
+        [
+          {
+            "node": "Orchestrator Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orchestrator Agent": {
+      "main": [
+        [
+          {
+            "node": "Persona Synthesizer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persona Synthesizer Agent": {
+      "main": [
+        [
+          {
+            "node": "Benchmark Researcher Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Benchmark Researcher Agent": {
+      "main": [
+        [
+          {
+            "node": "Offer Architect Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offer Architect Agent": {
+      "main": [
+        [
+          {
+            "node": "Landing Page Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Landing Page Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Landing Page QA Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Landing Page QA Agent": {
+      "main": [
+        [
+          {
+            "node": "Tracking Planner Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tracking Planner Agent": {
+      "main": [
+        [
+          {
+            "node": "Experiment Designer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Experiment Designer Agent": {
+      "main": [
+        [
+          {
+            "node": "Publisher Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "instanceId": "Replace123"
+  },
+  "tags": [
+    {
+      "name": "AI Landing Pages"
+    }
+  ]
+}
